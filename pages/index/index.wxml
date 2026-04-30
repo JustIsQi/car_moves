@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">停车场消消乐</view>
+    <view class="title">让所有车开出停车场</view>
+    <view class="subtitle">点击车辆，车辆只会沿车头方向移动。越贵的车动力越强，一次能走更远。</view>
+  </view>
+
+  <button class="start-button" bindtap="startGame">
+    <text class="start-icon">▶</text>
+    <text>开始游戏</text>
+  </button>
+
+  <view class="rule-panel">
+    <view class="panel-title">车型步数</view>
+    <view class="rule-list">
+      <view class="rule-item" wx:for="{{rules}}" wx:key="key">
+        <view class="swatch" style="background: {{item.color}};"></view>
+        <text class="rule-name">{{item.label}}</text>
+        <text class="rule-steps">{{item.steps}} 格</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game"
+  ],
+  "window": {
+    "navigationBarTitleText": "停车场消消乐",
+    "navigationBarBackgroundColor": "#f7f1df",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f1df"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
