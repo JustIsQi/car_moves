@@ -1,7 +1,6 @@
 {
   "pages": [
-    "pages/index/index",
-    "pages/game/game"
+    "pages/run/run"
   ],
   "window": {
     "navigationBarTitleText": "停车场消消乐",

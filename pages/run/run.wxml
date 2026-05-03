@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="topbar">
+    <view class="title-block">
+      <view class="run-label">Run 模式 · 第 {{stageLabel}}</view>
+      <view class="run-name">反向调度</view>
+    </view>
+    <view class="stat-box">
+      <text class="stat-value">{{score}}</text>
+      <text class="stat-label">分数</text>
+    </view>
+    <view class="stat-box combo-stat">
+      <text class="stat-value">{{maxCombo}}</text>
+      <text class="stat-label">最大连</text>
+    </view>
+    <view class="stat-box">
+      <text class="stat-value">{{moveCount}}</text>
+      <text class="stat-label">操作</text>
+    </view>
+  </view>
+
+  <view class="message">{{message}}</view>
+
+  <view wx:if="{{hasLoadError}}" class="error-panel">
+    <text>{{loadError}}</text>
+  </view>
+
+  <view wx:if="{{!hasLoadError}}" class="next-queue">
+    <text class="next-label">即将进场</text>
+    <view class="next-cars">
+      <view
+        class="next-car"
+        wx:for="{{queueView}}"
+        wx:key="key"
+        style="background: {{item.color}}; color: {{item.textColor}};"
+      >
+        <text class="next-arrow">{{item.arrow}}</text>
+        <text class="next-name">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!hasLoadError}}" class="lot-wrap">
+    <view class="lot">
+      <view
+        class="cell {{item.className}}"
+        wx:for="{{cells}}"
+        wx:key="key"
+        style="{{item.style}}"
+        data-row="{{item.row}}"
+        data-col="{{item.col}}"
+        bindtap="onCellTap"
+      ></view>
+      <block wx:for="{{cars}}" wx:key="id">
+        <view wx:if="{{!item.exited}}" class="{{item.className}}" style="{{item.style}}">
+          <text class="car-arrow">{{item.arrow}}</text>
+          <text class="car-label">{{item.label}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="controls">
+    <button class="text-button secondary" bindtap="abandonRun">放弃</button>
+    <button class="text-button" bindtap="restartRun">重开 Run</button>
+  </view>
+</view>
